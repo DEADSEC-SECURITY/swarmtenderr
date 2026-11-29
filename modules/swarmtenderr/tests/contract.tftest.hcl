@@ -1,7 +1,7 @@
 mock_provider "docker" {}
 
 variables {
-  image                     = "elgon2003/swarmtenderr@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  image                     = "ghcr.io/deadsec-security/swarmtenderr@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   qbittorrent_url           = "http://qbittorrent:8080"
   password_file             = "/run/operator-secrets/dashboard-password"
   qbittorrent_password_file = "/run/operator-secrets/qbittorrent-password"
@@ -38,7 +38,7 @@ run "external_postgresql" {
 run "reject_mutable_images" {
   command = plan
   variables {
-    image = "elgon2003/swarmtenderr:latest"
+    image = "ghcr.io/deadsec-security/swarmtenderr:latest"
   }
   expect_failures = [var.image]
 }

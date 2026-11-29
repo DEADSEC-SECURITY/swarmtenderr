@@ -24,10 +24,10 @@ store and require no destructive schema migration. Complete active attempts befo
 rolling back to a release that does not monitor them.
 
 Run **Swarmtenderr verify and candidate** with `publish_candidate=true` to publish.
-The repository secret `DOCKERHUB_TOKEN` must hold an authorized publishing token for
-`elgon2003/swarmtenderr`; never put it in source, chat, issues, build arguments or
-workflow output. Publishing copies accepted OCI bytes/attestations without a
-rebuild, assembles both architectures, verifies anonymous pull and records the digest.
+The publishing job uses the repository's built-in `GITHUB_TOKEN` with package
+write permission. It copies the accepted OCI bytes and attestations to
+`ghcr.io/deadsec-security/swarmtenderr`, assembles both architectures, verifies
+anonymous pulls, and records the digest.
 
 Use that digest for local and isolated server acceptance. Record source SHA,
 image digest, both database results, migration/restore, UI evidence, real client

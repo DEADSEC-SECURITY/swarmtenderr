@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Container version="2">
   <Name>swarmtenderr</Name>
-  <Repository>elgon2003/swarmtenderr:0.8.2</Repository>
-  <Registry>https://hub.docker.com/r/elgon2003/swarmtenderr</Registry>
+  <Repository>ghcr.io/deadsec-security/swarmtenderr:0.8.2</Repository>
+  <Registry>https://github.com/users/DEADSEC-SECURITY/packages/container/package/swarmtenderr</Registry>
   <Network>bridge</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
