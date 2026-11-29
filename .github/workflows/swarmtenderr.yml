@@ -90,6 +90,9 @@ jobs:
           compression-level: 0
 
   candidate:
+    permissions:
+      contents: read
+      packages: write
     if: github.event_name == 'workflow_dispatch' && inputs.publish_candidate
     needs: verify
     runs-on: ubuntu-24.04
@@ -102,25 +105,26 @@ jobs:
           merge-multiple: true
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
         with:
-          username: elgon2003
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
-      - name: Copy accepted bytes and attestations to Docker Hub
+      - name: Copy accepted bytes and attestations to GitHub Container Registry
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends skopeo
           for architecture in amd64 arm64; do
             skopeo copy --all --preserve-digests --authfile "$HOME/.docker/config.json" \
               "oci-archive:/tmp/accepted/swarmtenderr-$architecture.tar" \
-              "docker://elgon2003/swarmtenderr:sha-${{ github.sha }}-$architecture"
+              "docker://ghcr.io/deadsec-security/swarmtenderr:sha-${{ github.sha }}-$architecture"
           done
-          docker buildx imagetools create --tag elgon2003/swarmtenderr:candidate-${{ github.sha }} \
-            elgon2003/swarmtenderr:sha-${{ github.sha }}-amd64 \
-            elgon2003/swarmtenderr:sha-${{ github.sha }}-arm64
-          docker buildx imagetools inspect elgon2003/swarmtenderr:candidate-${{ github.sha }} >> "$GITHUB_STEP_SUMMARY"
+          docker buildx imagetools create --tag ghcr.io/deadsec-security/swarmtenderr:candidate-${{ github.sha }} \
+            ghcr.io/deadsec-security/swarmtenderr:sha-${{ github.sha }}-amd64 \
+            ghcr.io/deadsec-security/swarmtenderr:sha-${{ github.sha }}-arm64
+          docker buildx imagetools inspect ghcr.io/deadsec-security/swarmtenderr:candidate-${{ github.sha }} >> "$GITHUB_STEP_SUMMARY"
       - name: Verify anonymous pull of both architectures
         run: |
           mkdir /tmp/anonymous-docker
           for architecture in amd64 arm64; do
-            DOCKER_CONFIG=/tmp/anonymous-docker docker pull --platform linux/$architecture elgon2003/swarmtenderr:candidate-${{ github.sha }}
+            DOCKER_CONFIG=/tmp/anonymous-docker docker pull --platform linux/$architecture ghcr.io/deadsec-security/swarmtenderr:candidate-${{ github.sha }}
           done

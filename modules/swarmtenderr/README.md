@@ -8,7 +8,7 @@ the module never reads their values into plans, state, outputs or image layers.
 module "swarmtenderr" {
   source = "git::https://github.com/DEADSEC-SECURITY/swarmtenderr.git//modules/swarmtenderr?ref=YOUR_REVIEWED_COMMIT"
 
-  image         = "elgon2003/swarmtenderr@sha256:YOUR_ACCEPTED_DIGEST"
+  image         = "ghcr.io/deadsec-security/swarmtenderr@sha256:YOUR_ACCEPTED_DIGEST"
   public_url    = "https://swarmtenderr.example.internal"
   password_file = "/run/operator-secrets/swarmtenderr-admin-password"
   network_name  = "media"
